@@ -55,7 +55,7 @@ echo "== Create site"
 if ! docker compose -p academy -f "$HOME_DIR/academy-compose.yaml" exec backend ls "sites/$SITE_DOMAIN" >/dev/null 2>&1; then
   docker compose -p academy -f "$HOME_DIR/academy-compose.yaml" exec backend \
     bench new-site "$SITE_DOMAIN" --mariadb-user-host-login-scope=% \
-    --db-root-password "$DB_PASSWORD" --admin-password "$ADMIN_PASSWORD" \
+    --db-root-username root --db-root-password "$DB_PASSWORD" --admin-password "$ADMIN_PASSWORD" \
     --install-app payments --install-app lms --install-app frido_care_academy
   docker compose -p academy -f "$HOME_DIR/academy-compose.yaml" exec backend bench --site "$SITE_DOMAIN" enable-scheduler
 fi
