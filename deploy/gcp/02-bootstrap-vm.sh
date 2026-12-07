@@ -5,6 +5,12 @@ set -euo pipefail
 cd "$(dirname "$0")"; source ./config.env
 HOME_DIR=$(pwd)
 
+# 4 GB RAM is tight for building the frontend: add 4 GB swap once
+if ! swapon --show | grep -q swapfile; then
+  fallocate -l 4G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
+  grep -q '/swapfile' /etc/fstab || echo '/swapfile none swap sw 0 0' >> /etc/fstab
+fi
+
 if ! command -v docker >/dev/null; then
   curl -fsSL https://get.docker.com | sh
 fi
