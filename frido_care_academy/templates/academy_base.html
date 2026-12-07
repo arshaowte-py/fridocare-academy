@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="theme-color" content="#FFD100">
+	<meta name="robots" content="noindex, nofollow">
+	<title>{% block title %}Frido Care Academy{% endblock %}</title>
+	<link rel="icon" href="{{ favicon or '/assets/frido_care_academy/images/favicon.png' }}">
+	{% block page_css %}<link rel="stylesheet" href="/assets/frido_care_academy/css/academy-pages.css?v={{ build_version or '' }}">{% endblock %}
+	{% block head %}{% endblock %}
+	<script>window.csrf_token = "{{ frappe.session.csrf_token }}";</script>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+	{% block content %}{% endblock %}
+	{% block script %}{% endblock %}
+</body>
+</html>

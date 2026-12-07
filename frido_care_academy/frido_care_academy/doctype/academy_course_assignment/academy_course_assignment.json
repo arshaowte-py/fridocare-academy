@@ -1,0 +1,145 @@
+{
+ "doctype": "DocType",
+ "name": "Academy Course Assignment",
+ "module": "Frido Care Academy",
+ "engine": "InnoDB",
+ "custom": 0,
+ "creation": "2026-12-07 15:00:00.000000",
+ "modified": "2026-12-07 15:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1,
+ "field_order": [
+  "course",
+  "course_title",
+  "target_type",
+  "target_region",
+  "target_designation",
+  "target_user",
+  "col1",
+  "mandatory",
+  "due_date",
+  "is_active",
+  "enrolled_count",
+  "last_synced"
+ ],
+ "fields": [
+  {
+   "fieldname": "course",
+   "fieldtype": "Link",
+   "label": "Course",
+   "options": "LMS Course",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "course_title",
+   "fieldtype": "Data",
+   "label": "Course Title",
+   "fetch_from": "course.title",
+   "read_only": 1
+  },
+  {
+   "fieldname": "target_type",
+   "fieldtype": "Select",
+   "label": "Assign To",
+   "options": "All Learners\nRegion\nDesignation\nUser",
+   "reqd": 1,
+   "default": "All Learners",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "target_region",
+   "fieldtype": "Link",
+   "label": "Region",
+   "options": "Academy Region",
+   "depends_on": "eval:doc.target_type=='Region'",
+   "mandatory_depends_on": "eval:doc.target_type=='Region'"
+  },
+  {
+   "fieldname": "target_designation",
+   "fieldtype": "Data",
+   "label": "Designation",
+   "depends_on": "eval:doc.target_type=='Designation'",
+   "mandatory_depends_on": "eval:doc.target_type=='Designation'"
+  },
+  {
+   "fieldname": "target_user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User",
+   "depends_on": "eval:doc.target_type=='User'",
+   "mandatory_depends_on": "eval:doc.target_type=='User'"
+  },
+  {
+   "fieldname": "col1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mandatory",
+   "fieldtype": "Check",
+   "label": "Mandatory",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "label": "Due Date",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "default": "1"
+  },
+  {
+   "fieldname": "enrolled_count",
+   "fieldtype": "Int",
+   "label": "Learners Enrolled",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "last_synced",
+   "fieldtype": "Datetime",
+   "label": "Last Synced",
+   "read_only": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Academy HO Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "naming_rule": "Expression",
+ "states": [],
+ "links": [],
+ "actions": [],
+ "autoname": "format:ASG-{#####}",
+ "title_field": "course_title"
+}

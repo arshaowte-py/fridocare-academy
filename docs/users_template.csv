@@ -1,0 +1,5 @@
+employee_code,full_name,mobile_no,email,user_type,region,area,designation,manager_code,distributor_name
+ASM101,Vikram Joshi,9800000003,,Learner,West,Pune,Area Sales Manager,,
+GT1001,Ramesh Patil,9800000001,,Learner,West,Pune,Sales Executive,ASM101,Shree Distributors
+GT1002,Sunita Rao,9800000002,,Learner,South,Bengaluru,Sales Executive,ASM101,Balaji Traders
+TR001,Training Lead,9800000004,trainer@myfrido.com,Trainer,HO,Pune,Frido Care Trainer,,

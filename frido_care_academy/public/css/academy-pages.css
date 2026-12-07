@@ -1,0 +1,77 @@
+/* Frido Care Academy: login + change-password pages (mobile-first, 402px base) */
+@font-face { font-family: "Outfit"; font-weight: 400; font-display: swap; src: url("/assets/frido_care_academy/fonts/outfit-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Outfit"; font-weight: 500; font-display: swap; src: url("/assets/frido_care_academy/fonts/outfit-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Outfit"; font-weight: 600; font-display: swap; src: url("/assets/frido_care_academy/fonts/outfit-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Outfit"; font-weight: 700; font-display: swap; src: url("/assets/frido_care_academy/fonts/outfit-latin-700-normal.woff2") format("woff2"); }
+
+:root {
+	--yellow: #FFD100; --yellow-hover: #F2C600; --black: #101820; --ui: #131313;
+	--blue: #307FE2; --red: #F22B20; --green: #159616;
+	--n-600: #636363; --n-300: #C7C7C7; --n-200: #E3E3E3; --n-100: #F5F5F5; --n-50: #FCFCFC;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+	font-family: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+	color: var(--ui); background: var(--n-50);
+	-webkit-font-smoothing: antialiased;
+}
+
+.auth { min-height: 100dvh; display: flex; flex-direction: column; }
+.auth-hero {
+	background: linear-gradient(160deg, #FFD100 0%, #FFE066 100%);
+	padding: 48px 20px 72px;
+	color: var(--black);
+}
+.auth-hero .brand { display: flex; align-items: center; gap: 12px; }
+.auth-hero .brand img { height: 36px; width: auto; }
+.wordmark { font-weight: 700; font-size: 22px; letter-spacing: -0.01em; }
+.wordmark small { display: block; font-weight: 500; font-size: 13px; opacity: .75; letter-spacing: .08em; text-transform: uppercase; }
+.auth-hero h1 { font-size: 28px; line-height: 1.15; margin: 32px 0 6px; font-weight: 700; }
+.auth-hero p { margin: 0; font-size: 15px; opacity: .8; }
+
+.auth-card {
+	background: #fff; margin: -40px 16px 0; border-radius: 24px;
+	padding: 24px 20px 28px; box-shadow: 0 8px 32px rgba(16, 24, 32, .08);
+	max-width: 440px; width: calc(100% - 32px); align-self: center;
+}
+@media (min-width: 768px) {
+	.auth { align-items: center; justify-content: center; background: var(--n-100); }
+	.auth-hero { width: 440px; border-radius: 24px 24px 0 0; padding: 40px 32px 72px; }
+	.auth-card { margin-top: -40px; }
+}
+
+label { display: block; font-size: 13px; font-weight: 500; color: var(--n-600); margin: 16px 0 6px; }
+.field { position: relative; }
+input[type=text], input[type=password] {
+	width: 100%; height: 52px; border: 1.5px solid var(--n-200); border-radius: 12px;
+	padding: 0 16px; font: inherit; font-size: 17px; color: var(--ui); background: #fff;
+	outline: none; transition: border-color .15s;
+}
+input:focus { border-color: var(--black); }
+input.code { text-transform: uppercase; letter-spacing: .04em; }
+input.code::placeholder { text-transform: none; letter-spacing: 0; }
+.toggle {
+	position: absolute; right: 8px; top: 8px; height: 36px; padding: 0 10px; border: 0;
+	background: transparent; font: inherit; font-size: 13px; font-weight: 600; color: var(--n-600); cursor: pointer;
+}
+
+.btn {
+	margin-top: 24px; width: 100%; height: 56px; border: 0; border-radius: 12px;
+	background: var(--yellow); color: var(--black); font: inherit; font-size: 17px; font-weight: 600;
+	letter-spacing: .04em; text-transform: uppercase; cursor: pointer; transition: background .15s;
+}
+.btn:hover { background: var(--yellow-hover); }
+.btn[disabled] { opacity: .6; cursor: wait; }
+
+.msg { margin-top: 16px; padding: 12px 14px; border-radius: 12px; font-size: 14px; display: none; }
+.msg.error { display: block; background: #FDECEB; color: #B3190F; }
+.msg.ok { display: block; background: #E8F5EA; color: #0F6E10; }
+
+.help { margin-top: 20px; font-size: 14px; color: var(--n-600); text-align: center; }
+.rules { margin: 8px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--n-600); }
+.rules li { padding-left: 20px; position: relative; margin: 4px 0; }
+.rules li::before { content: "○"; position: absolute; left: 0; }
+.rules li.ok { color: var(--green); }
+.rules li.ok::before { content: "●"; }
+.foot { text-align: center; font-size: 12px; color: var(--n-600); padding: 24px 16px 32px; margin-top: auto; }

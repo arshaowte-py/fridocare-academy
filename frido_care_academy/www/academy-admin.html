@@ -1,0 +1,44 @@
+{% extends "frido_care_academy/templates/academy_base.html" %}
+{% block title %}Control Room · Frido Care Academy{% endblock %}
+{% block page_css %}{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/assets/frido_care_academy/css/academy-admin.css?v={{ build_version or '' }}">
+<script>
+	try { document.documentElement.setAttribute('data-theme', localStorage.getItem('academy-theme') || 'light') } catch (e) {}
+	window.ACADEMY = { fullName: {{ (full_name or '') | tojson }}, isSuper: {{ 'true' if is_super_admin else 'false' }}, logo: {{ (logo or '') | tojson }} };
+</script>
+{% endblock %}
+{% block content %}
+<header class="top">
+	<div class="brand">
+		{% if logo %}<img src="{{ logo }}" alt="Frido">{% else %}<span class="dot"></span>{% endif %}
+		<span>Frido Care <small>Academy</small></span>
+	</div>
+	<button class="search-btn" id="open-cmdk" type="button">
+		<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+		Search learners, courses, pages
+		<kbd>⌘K</kbd>
+	</button>
+	<div class="right">
+		<a class="icon-btn" href="/lms" title="Open the learner app" target="_blank">
+			<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+		</a>
+		<button class="icon-btn" id="theme-toggle" title="Day / night">
+			<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+		</button>
+		<div class="avatar" id="me" title="{{ full_name }}">{{ (full_name or 'A')[:1] }}</div>
+	</div>
+</header>
+<div class="layout">
+	<nav class="nav" id="nav"></nav>
+	<main class="main" id="app"><div class="empty">Loading…</div></main>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer"></aside>
+<div class="cmdk" id="cmdk"><input id="cmdk-input" placeholder="Type a name, employee code, course or page…" autocomplete="off"><div class="res" id="cmdk-res"></div></div>
+<div class="drp" id="drp"></div>
+<div class="toast" id="toast"></div>
+{% endblock %}
+{% block script %}
+<script src="/assets/frido_care_academy/js/academy-admin.js?v={{ build_version or '' }}"></script>
+{% endblock %}

@@ -1,0 +1,102 @@
+/* ==========================================================================
+   Frido Care Academy theme for Frappe LMS (frappe-ui 1.x)
+   Injected into /lms by frido_care_academy/theme.py. Overrides frappe-ui CSS
+   variables + a few component classes. No LMS source file is modified.
+
+   Frido tokens: Outfit · Yellow #FFD100 (actions) · Black #101820 / UI #131313
+   Blue #307FE2 (links, progress) · Red #F22B20 · Green #159616 · 4px grid
+   ========================================================================== */
+
+@font-face { font-family: "Outfit"; font-weight: 400; font-display: swap; src: url("/assets/frido_care_academy/fonts/outfit-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Outfit"; font-weight: 500; font-display: swap; src: url("/assets/frido_care_academy/fonts/outfit-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Outfit"; font-weight: 600; font-display: swap; src: url("/assets/frido_care_academy/fonts/outfit-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Outfit"; font-weight: 700; font-display: swap; src: url("/assets/frido_care_academy/fonts/outfit-latin-700-normal.woff2") format("woff2"); }
+
+:root {
+	--frido-yellow: #FFD100;
+	--frido-yellow-hover: #F2C600;
+	--frido-black: #101820;
+	--frido-ui-black: #131313;
+	--frido-blue: #307FE2;
+	--frido-red: #F22B20;
+	--frido-green: #159616;
+
+	/* Text + surfaces (light) */
+	--ink-gray-9: #131313;
+	--ink-gray-8: #1f2328;
+	--ink-gray-7: #3d3d3d;
+	--ink-gray-6: #545454;
+	--ink-gray-5: #636363;
+	--surface-base: #ffffff;
+	--surface-sidebar: #FCFCFC;
+	--surface-gray-1: #FCFCFC;
+	--surface-gray-2: #F5F5F5;
+
+	/* Accents */
+	--ink-blue-3: #307FE2;
+	--ink-blue-link: #307FE2;
+	--surface-blue-2: #E9F1FC;
+	--ink-red-4: #F22B20;
+	--ink-green-4: #159616;
+
+	/* Slightly rounder cards (Frido: 12px cards) */
+	--radius-4: 10px;
+	--radius-5: 12px;
+	--radius-6: 12px;
+}
+
+html, body, button, input, textarea, select {
+	font-family: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif !important;
+}
+
+/* ---- Primary actions: Frido yellow with black text -------------------- */
+button.bg-surface-gray-10,
+a.bg-surface-gray-10 {
+	background-color: var(--frido-yellow) !important;
+	color: var(--frido-black) !important;
+	font-weight: 600 !important;
+	letter-spacing: 0.02em;
+}
+button.bg-surface-gray-10:hover,
+a.bg-surface-gray-10:hover { background-color: var(--frido-yellow-hover) !important; }
+button.bg-surface-gray-10 svg,
+a.bg-surface-gray-10 svg { color: var(--frido-black) !important; }
+
+/* Big CTAs on phones: 48px tall, uppercase (Frido CTA style) */
+@media (max-width: 767px) {
+	button.bg-surface-gray-10.h-8,
+	button.bg-surface-gray-10.h-10 {
+		min-height: 48px;
+		border-radius: 12px;
+		text-transform: uppercase;
+		font-size: 15px;
+	}
+}
+
+/* ---- Progress bars: Frido blue --------------------------------------- */
+[role="progressbar"] > div { background-color: var(--frido-blue) !important; }
+
+/* ---- Links inside lesson content ------------------------------------- */
+.prose a, .ProseMirror a { color: var(--frido-blue); }
+
+/* ---- Mobile bottom tab bar: active tab gets a yellow marker ----------- */
+nav[aria-label="Primary"] button[aria-current="page"] { position: relative; }
+nav[aria-label="Primary"] button[aria-current="page"]::before {
+	content: "";
+	position: absolute;
+	top: 0; left: 30%; right: 30%;
+	height: 3px;
+	border-radius: 0 0 3px 3px;
+	background: var(--frido-yellow);
+}
+
+/* ---- Course cards: softer shadow, rounder ---------------------------- */
+a[href*="/lms/courses/"] > div.rounded-md,
+a[href*="/lms/courses/"] > div.rounded-lg { border-radius: 12px; }
+
+/* ---- Dark mode ------------------------------------------------------- */
+[data-theme="dark"] {
+	--surface-base: #131313;
+	--surface-sidebar: #101820;
+	--ink-gray-9: #FCFCFC;
+}

@@ -53,3 +53,10 @@ jspm_packages/
 
 # Aider AI Chat
 .aider*
+
+# local secrets
+deploy/gcp/config.env
+deploy/gcp/academy-secrets.env
+__pycache__/
+*.pyc
+node_modules/
