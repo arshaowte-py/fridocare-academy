@@ -5,8 +5,8 @@ Firebase Hosting can't run Frappe (it needs Python, MariaDB, Redis and backgroun
 **Cost (estimate, check current GCP pricing):** e2-medium VM + 40 GB disk + static IP + small backup bucket ≈ ₹3–4.5k/month.
 
 ## Once
-1. **Push this app to GitHub** (your personal account) as `frido_care_academy`. If the repo is private, put a fine-grained read-only token in the URL in `deploy/apps.json` (`https://<token>@github.com/<you>/frido_care_academy`), or make it public: there are no secrets in it.
-2. Edit `deploy/apps.json` → your repo URL.
+1. Code: **github.com/arshaowte-py/fridocare-academy** (the app inside is `frido_care_academy`). If the repo is private, the VM needs a read-only token in the `deploy/apps.json` URL (`https://<token>@github.com/arshaowte-py/fridocare-academy`).
+2. GCP project: **fridocare-academy** (number 89018776850).
 3. Install the gcloud CLI, `gcloud auth login`, create a project with billing.
 4. `cd deploy/gcp && cp config.env.example config.env` and fill it in.
 5. `bash 01-create-vm.sh` → creates static IP, firewall (80/443 open; SSH only via Google IAP), VM in Mumbai, daily disk snapshots (7 days), backup bucket (30 days).

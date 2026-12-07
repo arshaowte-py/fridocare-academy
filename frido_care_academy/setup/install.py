@@ -133,6 +133,9 @@ def apply_website_settings():
 	ws.home_page = "lms"
 	ws.disable_signup = 1
 	ws.favicon = ws.favicon or "/assets/frido_care_academy/images/favicon.png"
+	# Frido Care logo (dark, for light backgrounds) shows in the LMS sidebar/header.
+	# Change it any time in Website Settings > Banner Image.
+	ws.banner_image = ws.banner_image or "/assets/frido_care_academy/images/frido-care-logo-dark.png"
 	ws.save(ignore_permissions=True)
 
 

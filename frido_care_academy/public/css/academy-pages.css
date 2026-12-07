@@ -24,7 +24,9 @@ body {
 	color: var(--black);
 }
 .auth-hero .brand { display: flex; align-items: center; gap: 12px; }
-.auth-hero .brand img { height: 36px; width: auto; }
+.auth-hero .brand { align-items: flex-end; }
+.auth-hero .brand img.logo { height: 52px; width: auto; display: block; }
+.auth-hero .brand .tag { font-weight: 600; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; background: var(--black); color: var(--yellow); padding: 3px 8px; border-radius: 6px; margin-bottom: 4px; }
 .wordmark { font-weight: 700; font-size: 22px; letter-spacing: -0.01em; }
 .wordmark small { display: block; font-weight: 500; font-size: 13px; opacity: .75; letter-spacing: .08em; text-transform: uppercase; }
 .auth-hero h1 { font-size: 28px; line-height: 1.15; margin: 32px 0 6px; font-weight: 700; }

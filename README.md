@@ -40,7 +40,7 @@ Learning platform for **Frido Care field partners** (the GT field team enabling 
 bench init --frappe-branch version-16 frappe-bench && cd frappe-bench
 bench get-app --branch version-16 payments
 bench get-app --branch version-16 lms
-bench get-app https://github.com/<you>/frido_care_academy
+bench get-app https://github.com/arshaowte-py/fridocare-academy
 bench new-site academy.localhost --admin-password admin
 bench --site academy.localhost install-app payments lms frido_care_academy
 bench --site academy.localhost set-config developer_mode 1

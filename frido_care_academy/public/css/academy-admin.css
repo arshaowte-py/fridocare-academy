@@ -23,9 +23,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* ---- shell ---- */
 .top { height: 52px; background: var(--black); color: #fff; display: flex; align-items: center; gap: 16px; padding: 0 14px; position: sticky; top: 0; z-index: 30; }
 .top .brand { display: flex; align-items: center; gap: 10px; width: 216px; font-weight: 700; font-size: 15px; white-space: nowrap; }
-.top .brand img { height: 26px; }
+.top .brand img { height: 28px; width: auto; }
 .top .brand .dot { width: 26px; height: 26px; border-radius: 7px; background: var(--yellow); }
-.top .brand small { color: var(--yellow); font-weight: 600; margin-left: 2px; }
+.top .brand small { color: var(--yellow); font-weight: 600; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; align-self: flex-end; margin-bottom: 3px; }
 .search-btn { flex: 1; max-width: 560px; margin: 0 auto; height: 34px; border-radius: 9px; border: 1px solid #3a3f45; background: #23292f; color: #b9bec4; display: flex; align-items: center; gap: 8px; padding: 0 12px; cursor: pointer; }
 .search-btn kbd { margin-left: auto; font-size: 11px; background: #343a40; border-radius: 4px; padding: 1px 6px; color: #ddd; }
 .top .right { display: flex; align-items: center; gap: 8px; }
